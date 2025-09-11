@@ -10,7 +10,7 @@ A reusable AWS CDK module for deploying an ECS Service with advanced deployment 
 - Outputs ECS Service Name, ARN, and ID
 
 ## Installation
-``` pip install ecs-service  ```
+``` pip install ecs_service  ```
 
 ## Usage
 

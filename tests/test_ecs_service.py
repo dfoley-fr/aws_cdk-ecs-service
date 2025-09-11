@@ -1,7 +1,8 @@
 import pytest
-from aws_cdk.assertions import Template, Match
 from aws_cdk import App, Stack
-from ecs_service_stack import ECSServiceStack
+from aws_cdk.assertions import Template, Match
+from ecs_service import ECSServiceStack
+
 
 def test_ecs_service_stack_template(monkeypatch):
     # Patch Fn.import_value to return a dummy cluster ARN

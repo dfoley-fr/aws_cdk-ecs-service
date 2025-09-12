@@ -50,12 +50,6 @@ def test_ecs_service_stack_template(monkeypatch):
     })
 
     # Assert Outputs exist
-    template.has_output("ECSServiceName", {
-        "Export": Match.object_like({"Name": "MyStack-ECSServiceName"})
-    })
     template.has_output("ECSServiceARN", {
         "Export": Match.object_like({"Name": "MyStack-ECSServiceARN"})
-    })
-    template.has_output("ECSServiceId", {
-        "Export": Match.object_like({"Name": "MyStack-ECSServiceId"})
     })

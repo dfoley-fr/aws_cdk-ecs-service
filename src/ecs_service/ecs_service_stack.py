@@ -71,7 +71,7 @@ class ECSServiceStack(Construct):
 
         CfnOutput(
             self, "ECSServiceName",
-            value=self.service.ref,
+            value=self.service.service_name
             export_name=Fn.sub("${ECSStackName}-ECSServiceName", {"ECSStackName": ecs_stack_name})
         )
         CfnOutput(

@@ -4,11 +4,13 @@ from aws_cdk import (
     Fn,
     CfnOutput,
 )
-
 from constructs import Construct
+
 class ECSServiceStack(Construct):
     def __init__(
-        self, scope: Construct, id: str,
+        self, 
+        scope: Construct, 
+        construct_id: str,
         *,
         ecs_stack_name: str,
         desired_count: int,
@@ -21,7 +23,7 @@ class ECSServiceStack(Construct):
         minimum_healthy_percent: int,
         **kwargs
     ):
-        super().__init__(scope, id, **kwargs)
+        super().__init__(scope, construct_id, **kwargs)
         cluster_arn = Fn.import_value(Fn.sub("${ECSStackName}-ECSCluster", {"ECSStackName": ecs_stack_name}))
         if not cluster_arn:
             raise ValueError("Cluster ARN not found in CloudFormation exports")

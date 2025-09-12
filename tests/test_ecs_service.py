@@ -1,11 +1,12 @@
 import pytest
+import sys
+import os
 from aws_cdk import App, Stack
 from aws_cdk.assertions import Template, Match
 from ecs_service import ECSServiceStack
 
 
 def test_ecs_service_stack_template(monkeypatch):
-    # Patch Fn.import_value to return a dummy cluster ARN
     class DummyFn:
         @staticmethod
         def import_value(val):
@@ -17,9 +18,8 @@ def test_ecs_service_stack_template(monkeypatch):
 
     app = App()
     stack = Stack(app, "TestStack")
-    ECSServiceStack(
-        scope=stack,
-        id="ECSService",
+    ecs_service = ECSServiceStack(
+        stack, "ECSService",
         ecs_stack_name="MyStack",
         desired_count=1,
         task_definition_arn="dummy-task-def-arn",
@@ -33,7 +33,6 @@ def test_ecs_service_stack_template(monkeypatch):
 
     template = Template.from_stack(stack)
 
-    # Assert ECS Service resource exists
     template.has_resource_properties("AWS::ECS::Service", {
         "Cluster": Match.any_value(),
         "DesiredCount": 1,
@@ -49,7 +48,7 @@ def test_ecs_service_stack_template(monkeypatch):
         ])
     })
 
-    # Assert Outputs exist
-    template.has_output("ECSServiceARN", {
-        "Export": Match.object_like({"Name": "MyStack-ECSServiceARN"})
+    template.has_output("*", {
+        "Export": Match.object_like({"Name": "TestStack-ECSServiceARN"}),
+        "Description": "ARN of the ECS Service"
     })

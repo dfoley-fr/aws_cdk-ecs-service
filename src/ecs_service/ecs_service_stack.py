@@ -70,7 +70,7 @@ class ECSServiceStack(Construct):
         )
         CfnOutput(
             self, "ECSServiceARN",
-            value=self.service.attr_service_arn,
-            export_name=Fn.sub("${ECSStackName}-ECSServiceARN", {"ECSStackName": ecs_stack_name})
+            value=str(self.service.attr_service_arn),
+            export_name=f"{Stack.of(self).stack_name}-ECSServiceARN",
+            description="ARN of the ECS Service"
         )
-    
